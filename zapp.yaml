@@ -15,6 +15,16 @@ propertyGroups:
         type: mvs
         locations:
           - ${DTE_COPYBOOK_DATASET}
+  # ── COBOL ────────────────────────────────────────────────────────────────
+  # syslib : default COPY resolution (CICS and IMS copybooks)
+  - name: cobol-local
+    language: cobol
+    libraries:
+      - name: syslib
+        type: local
+        locations:
+          - "src/base/cics/copy"
+          - "src/base/ims/copy"
   - name: remote-libraries
     language: cobol
     compilerOptions: CICS
@@ -26,6 +36,33 @@ propertyGroups:
              - CICSTS63.CICS.SDFHCOB
 
 profiles:
+  # Analysis scope for Bob Z / Z Open Editor scanning
+  - name: my-analysis
+    type: analysis
+    settings:
+      analysisScope:
+        - name: cobol-scope
+          locations:
+            - "src/base/cics/cobol"
+            - "src/base/ims/cobol"
+            - "src/base/batch/cobol"
+        - name: pl1-scope
+          locations:
+            - "src/base/ims/pli"
+            - "src/base/batch/pli"
+        - name: jcl-scope
+          locations:
+            - "src/base/batch/jcl"
+      libraries:
+        - name: ims-psb
+          locations:
+            - "src/base/ims/PSB"
+        - name: ims-dbd
+          locations:
+            - "src/base/ims/DBD"
+      imsRuntime: IMS_CICS
+      containsCics: true
+
   # TAZ
   - name: taz-test
     type: test

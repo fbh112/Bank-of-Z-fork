@@ -40,3 +40,5 @@ zos-downloads/
 docs/vendor/
 docs/.bundle/
 docs/.jekyll-metadata
+# Python bytecode cache (any level)
+__pycache__/
